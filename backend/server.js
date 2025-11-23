@@ -27,10 +27,11 @@ const app = express();
 app.use(cors({
   origin: [
     "http://localhost:3000",
-    "https://spectacular-treacle-01154b.netlify.app"
+    "https://smart-campusflow.netlify.app"
   ],
   credentials: true
 }));
+
 
 
 app.use(express.json());
