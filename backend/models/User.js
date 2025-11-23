@@ -8,6 +8,24 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, select: false },
     role: { type: String, enum: ["student", "teacher", "admin"], default: "student" },
     department: { type: String, default: "General" },
+
+    // 📌 Newly added profile fields
+    profileImage: {
+      type: String,
+      default: null
+    },
+    phone: {
+      type: String,
+      default: null
+    },
+    skills: {
+      type: [String],
+      default: []
+    },
+    resumeLink: {
+      type: String,
+      default: null
+    }
   },
   { timestamps: true }
 );
@@ -15,7 +33,6 @@ const userSchema = new mongoose.Schema(
 // Hash password before save
 userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
-
   try {
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);

@@ -6,6 +6,10 @@ import authRoutes from "./routes/authRoutes.js";
 import protectedRoutes from "./routes/protectedRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
+import studentAnalyticsRoutes from "./routes/studentAnalyticsRoutes.js";
+import profileRoutes from "./routes/profileRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import leaveRoutes from "./routes/leaveRoutes.js";
 
 
 
@@ -20,7 +24,15 @@ connectDB();
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "https://spectacular-treacle-01154b.netlify.app"
+  ],
+  credentials: true
+}));
+
+
 app.use(express.json());
 
 
@@ -29,6 +41,11 @@ app.use("/api/protected", protectedRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/analytics", analyticsRoutes);
 
+app.use("/api/student/analytics", studentAnalyticsRoutes);
+
+app.use("/api/user", profileRoutes);
+app.use("/api/user", userRoutes);
+app.use("/api/leave", leaveRoutes);
 // Basic test route
 //app.get("/", (req, res) => {
   //res.send("Backend connected to MongoDB ✅");
